@@ -1,11 +1,18 @@
 1.39.x
 ======
 
-* 🐛 Fix synchronization issue between extension and LS that could lead to stale project (#637, #641)
 * 💥 `abl.langServerJavaExecutable`, `abl.langServerExtraJavaArgs`, `abl.debugAdapterExtraJavaArgs` and `abl.licenseKey` can only be set in user settings. Values in workspace settings (`.vscode/settings.json` or `.code-workspace`) are now ignored.
 * ✨ New `xcodeKey` attribute in `openedge-project.json` to compile source code encrypted with XCODE
 * ✨ Add Language Model tools for language server status and build mode (#627)
 * ⬆️ ABL-LS 1.29.0-SNAPSHOT
+
+1.38.1 (November 19th, 2026)
+============================
+
+* 🐛 Fix synchronization issue between extension and LS that could lead to stale project (#637, #641)
+* 🐛 Fix `compile` entrypoint (#639)
+* 🐛 Fix NullPointerException in Proparse (#636)
+* ⬆️ ABL-LS 1.28.1
 
 1.38.0 (November 5th, 2026)
 ===========================
