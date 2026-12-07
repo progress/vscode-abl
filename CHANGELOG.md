@@ -5,6 +5,7 @@
 * ✨ New `xcodeKey` attribute in `openedge-project.json` to compile source code encrypted with XCODE
 * ✨ Add Language Model tools for language server status and build mode (#627)
 * ⬆️ ABL-LS 1.29.0-SNAPSHOT
+* ⬆️ TextMate Grammar 1.4.7
 
 1.38.1 (November 19th, 2026)
 ============================
