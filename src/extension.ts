@@ -2266,9 +2266,43 @@ function readGlobalOpenEdgeRuntimes() {
   langServDebug = vscode.workspace
     .getConfiguration('abl')
     .get('langServerDebug');
-  oeRuntimes = vscode.workspace
+  const rawRuntimes = vscode.workspace
     .getConfiguration('abl.configuration')
-    .get<Array<any>>('runtimes');
+    .get<unknown>('runtimes');
+  oeRuntimes = [];
+  if (rawRuntimes !== undefined && rawRuntimes !== null) {
+    if (!Array.isArray(rawRuntimes)) {
+      outputChannel.error(
+        `Invalid 'abl.configuration.runtimes' setting: expected an array of { "name": ..., "path": ... } objects`,
+      );
+      vscode.window.showErrorMessage(
+        `Invalid 'abl.configuration.runtimes' setting: expected an array of { "name": "12.8", "path": "C:\\\\Progress\\\\OpenEdge" } objects`,
+      );
+    } else {
+      let invalidEntries = 0;
+      rawRuntimes.forEach((runtime) => {
+        if (
+          runtime !== null &&
+          typeof runtime === 'object' &&
+          !Array.isArray(runtime) &&
+          typeof runtime.name === 'string' &&
+          typeof runtime.path === 'string'
+        ) {
+          oeRuntimes.push(runtime);
+        } else {
+          invalidEntries++;
+          outputChannel.error(
+            `Ignoring invalid entry in 'abl.configuration.runtimes': ${JSON.stringify(runtime)}`,
+          );
+        }
+      });
+      if (invalidEntries > 0) {
+        vscode.window.showErrorMessage(
+          `${invalidEntries} invalid entries ignored in 'abl.configuration.runtimes'. Each entry must be an object such as { "name": "12.8", "path": "C:\\\\Progress\\\\OpenEdge" }`,
+        );
+      }
+    }
+  }
 
   const oeRuntimesDefault = vscode.workspace
     .getConfiguration('abl')
