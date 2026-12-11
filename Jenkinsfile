@@ -43,15 +43,15 @@ pipeline {
           sh 'node --version && npm install webpack && npm run lint && cp node_modules/abl-tmlanguage/abl.tmLanguage.json resources/abl.tmLanguage.json && npm run grammar-version'
           if ("develop" == env.BRANCH_NAME) {
             sh 'npx @vscode/vsce package --pre-release'
-            sh 'unzip -q resources/jre-windows.zip && mv jdk-21.0.13.1+2 jre'
+            sh 'unzip -q resources/jre-windows.zip && mv jdk-21.0.13.1+2-jre jre'
             sh 'npx @vscode/vsce package --pre-release --target win32-x64'
-            sh 'rm -rf jre/ && tar xfz resources/jre-linux.tar.gz && mv jdk-21.0.13.1+2 jre'
+            sh 'rm -rf jre/ && tar xfz resources/jre-linux.tar.gz && mv jdk-21.0.13.1+2-jre jre'
             sh 'npx @vscode/vsce package --pre-release --target linux-x64'
           } else {
             sh 'npx @vscode/vsce package'
-            sh 'unzip -q resources/jre-windows.zip && mv jdk-21.0.13.1+2 jre'
+            sh 'unzip -q resources/jre-windows.zip && mv jdk-21.0.13.1+2-jre jre'
             sh 'npx @vscode/vsce package --target win32-x64'
-            sh 'rm -rf jre/ && tar xfz resources/jre-linux.tar.gz && mv jdk-21.0.13.1+2 jre'
+            sh 'rm -rf jre/ && tar xfz resources/jre-linux.tar.gz && mv jdk-21.0.13.1+2-jre jre'
             sh 'npx @vscode/vsce package --target linux-x64'
           }
           archiveArtifacts artifacts: '*.vsix'
