@@ -4,8 +4,13 @@
 * 💥 `abl.langServerJavaExecutable`, `abl.langServerExtraJavaArgs`, `abl.debugAdapterExtraJavaArgs` and `abl.licenseKey` can only be set in user settings. Values in workspace settings (`.vscode/settings.json` or `.code-workspace`) are now ignored.
 * ✨ New `xcodeKey` attribute in `openedge-project.json` to compile source code encrypted with XCODE
 * ✨ Add Language Model tools for language server status and build mode (#627)
+* ✨ Don't show inlay hints when function call is inside preprocessor expression (#644)
+* 🐛 Better handling of null values in TableBuffer (#654 and # )
+* 🐛 FixCasing removes DB qualifier (#643)
+* 🐛 JVM + OE sessions cleanup when client dies (#651)
 * ⬆️ ABL-LS 1.29.0-SNAPSHOT
-* ⬆️ TextMate Grammar 1.4.7
+* ⬆️ TextMate Grammar 1.4.7 (#646, #650, chriscamicas/abl-tmlanguage#94)
+* ⬆️ Java 21.0.13.1+2
 
 1.38.1 (November 19th, 2026)
 ============================
