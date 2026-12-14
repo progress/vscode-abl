@@ -9,7 +9,7 @@
 * 🐛 FixCasing removes DB qualifier (#643)
 * 🐛 JVM + OE sessions cleanup when client dies (#651)
 * ⬆️ ABL-LS 1.29.0-SNAPSHOT
-* ⬆️ TextMate Grammar 1.4.7 (#646, #650, chriscamicas/abl-tmlanguage#94)
+* ⬆️ TextMate Grammar 1.4.8 (#646, #650, chriscamicas/abl-tmlanguage#94, chriscamicas/abl-tmlanguage#96, chriscamicas/abl-tmlanguage#97)
 
 1.38.2 (December 11th, 2026)
 ============================
