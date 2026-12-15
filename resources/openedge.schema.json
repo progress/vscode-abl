@@ -71,13 +71,18 @@
     },
     "commentStyle": {
       "id": "/properties/commentStyle",
-      "description": "Comment style used in OpenEdge classes to store documentation. 'javadoc' means the /** */ comment style, 'simple' means the /** */ comment style, and 'consultingwerk' means the /*- */ comment style",
+      "description": "Comment style used in OpenEdge classes to store documentation. 'javadoc' means the /** */ comment style, 'simple' means the /* */ comment style, and 'consultingwerk' means the /*- */ comment style",
       "type": "string",
       "default": "javadoc",
       "enum": [
         "simple",
         "javadoc",
         "consultingwerk"
+      ],
+      "enumDescriptions": [
+        "Use the /* comment style",
+        "Use the /** */ comment style",
+        "Use the /*- */ comment style"
       ]
     },
     "charset": {
