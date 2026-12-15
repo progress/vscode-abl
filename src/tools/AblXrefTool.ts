@@ -38,7 +38,7 @@ export class AblXrefTool implements vscode.LanguageModelTool<AblXrefInput> {
     }
 
     const rslt = await getClient().sendRequest<XrefResult>(
-      options.input.xml ? 'proparse/xrefXml' : 'proparse/xref',
+      options.input.xml ? 'proparse/xmlXref' : 'proparse/xref',
       {
         fileUri: uri.toString(),
       },
